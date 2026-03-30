@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welton Ferreira — WBMM & Wel Black Africanidade</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#c9a96e;--gold-light:#e8d5b0;--white:#f5f0eb;
+  --kente:#d4a017;--afro-red:#8b1a1a;
+}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--white);font-family:'Montserrat',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+.cursor{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;z-index:99999;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(201,169,110,.5);border-radius:50%;position:fixed;z-index:99998;pointer-events:none;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease,width .3s,height .3s}
+
+/* ====== ENTRANCE ====== */
+#entrance{position:fixed;inset:0;z-index:9000;display:flex;overflow:hidden;background:#000}
+.half{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none;transition:flex .8s cubic-bezier(.77,0,.18,1)}
+.half::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:1;transition:background .5s}
+.half:hover::before{background:rgba(0,0,0,.2)}
+.half-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+.half:hover .half-bg{transform:scale(1.05)}
+.half-left .half-bg{background-image:url('imagens/entradawbmm.png')}
+.half-right .half-bg{background-image:url('imagens/entradaart.png')}
+.divider{width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent);position:relative;z-index:10;flex-shrink:0}
+.divider::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:12px;height:12px;background:var(--gold);border-radius:50%;box-shadow:0 0 20px var(--gold),0 0 40px var(--gold);animation:pulse-gold 2s ease-in-out infinite}
+@keyframes pulse-gold{0%,100%{box-shadow:0 0 10px var(--gold),0 0 20px var(--gold)}50%{box-shadow:0 0 30px var(--gold),0 0 60px var(--gold)}}
+.half-content{position:relative;z-index:2;text-align:center;padding:2rem;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.entrance-tag{font-family:'Montserrat',sans-serif;font-weight:200;font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-light);opacity:0;animation:fadeUp 1s forwards .8s}
+.entrance-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,7rem);line-height:.9;letter-spacing:.05em;opacity:0;animation:fadeUp 1s forwards 1s}
+.half-left .entrance-title{color:#fff}
+.half-right .entrance-title{color:var(--kente);text-shadow:0 0 30px rgba(212,160,23,.3)}
+.entrance-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(.9rem,2vw,1.2rem);font-style:italic;font-weight:300;color:rgba(255,255,255,.8);max-width:240px;line-height:1.6;opacity:0;animation:fadeUp 1s forwards 1.2s}
+.enter-btn{margin-top:.5rem;padding:.9rem 2.5rem;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.4);cursor:none;position:relative;overflow:hidden;opacity:0;animation:fadeUp 1s forwards 1.4s;transition:color .4s,border-color .4s}
+.enter-btn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.77,0,.18,1);z-index:-1}
+.enter-btn:hover::before{transform:scaleX(1)}
+.enter-btn:hover{color:#000;border-color:var(--gold)}
+.half-right .enter-btn:hover::before{background:var(--kente)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+#entrance.exit{animation:entranceExit .8s forwards}
+@keyframes entranceExit{to{opacity:0;pointer-events:none}}
+
+/* ====== SITE ====== */
+#site{opacity:0;transition:opacity .8s ease .4s}
+#site.visible{opacity:1}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:background .5s,padding .5s}
+nav.scrolled{background:rgba(5,5,5,.95);backdrop-filter:blur(20px);padding:.8rem 3rem;border-bottom:1px solid rgba(201,169,110,.15)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.2em;color:var(--gold)}
+.nav-logo span{color:var(--white)}
+.nav-switch{display:flex;border:1px solid rgba(201,169,110,.3);border-radius:2px;overflow:hidden}
+.nav-btn{padding:.5rem 1.5rem;font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;background:transparent;color:rgba(255,255,255,.5);border:none;cursor:none;transition:background .3s,color .3s}
+.nav-btn.active{background:var(--gold);color:#000}
+.nav-btn:hover:not(.active){background:rgba(201,169,110,.15);color:var(--white)}
+
+/* PANELS */
+.panel{display:none;min-height:100vh}
+.panel.active{display:block}
+
+/* ====== COACH ====== */
+#coach-panel{background:#050505}
+.coach-hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.coach-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center top;background-image:url('imagens/entradawbmm.png');filter:brightness(.28);transform:scale(1.03)}
+.coach-hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.8) 0%,transparent 60%,rgba(0,0,0,.4) 100%)}
+.coach-hero-content{position:relative;z-index:2;max-width:900px;padding:2rem;text-align:center}
+.coach-eyebrow{font-size:.6rem;font-weight:600;letter-spacing:.6em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;justify-content:center}
+.coach-eyebrow::before,.coach-eyebrow::after{content:'';flex:0 0 40px;height:1px;background:var(--gold);opacity:.5}
+.coach-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,6rem);font-weight:300;line-height:1.1;color:var(--white);margin-bottom:1.5rem}
+.coach-hero h1 em{font-style:italic;color:var(--gold)}
+.coach-hero-sub{font-size:.85rem;font-weight:300;letter-spacing:.15em;color:rgba(255,255,255,.6);margin-bottom:2.5rem;text-transform:uppercase}
+.hero-cta{display:inline-flex;align-items:center;gap:1rem;padding:1rem 2.5rem;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;background:var(--gold);color:#000;text-decoration:none;cursor:none;transition:background .3s,transform .3s}
+.hero-cta:hover{background:var(--gold-light);transform:translateY(-2px)}
+.scroll-ind{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:bounce 2s infinite}
+.scroll-ind span{font-size:.55rem;letter-spacing:.3em;color:rgba(255,255,255,.4);text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ABOUT */
+.coach-about{padding:8rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;max-width:1400px;margin:0 auto;align-items:center}
+.section-label{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;font-weight:600;display:block}
+.about-text-block h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.2;color:var(--white);margin-bottom:2rem}
+.about-text-block h2 strong{font-weight:600;color:var(--gold)}
+.about-text-block p{font-size:.88rem;font-weight:300;line-height:2;color:rgba(255,255,255,.65);margin-bottom:1.5rem}
+.about-visual{position:relative}
+.about-img-main{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.about-img-accent{position:absolute;bottom:-2rem;right:-2rem;width:45%;aspect-ratio:1;object-fit:cover;border:4px solid #050505}
+.about-img-badge{position:absolute;top:2rem;left:-1.5rem;background:var(--gold);color:#000;padding:1rem 1.2rem;font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:.1em;text-align:center;line-height:1.3}
+
+/* SERVICES */
+.coach-services{padding:6rem 4rem;background:#080808;border-top:1px solid rgba(201,169,110,.1)}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header .label{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:1rem}
+.section-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--white)}
+.section-header h2 em{font-style:italic;color:var(--gold)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;max-width:1200px;margin:0 auto;background:rgba(201,169,110,.15)}
+.service-card{background:#080808;padding:2.5rem;position:relative;overflow:hidden;transition:background .4s}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.service-card:hover{background:#0f0f0f}
+.service-card:hover::before{transform:scaleX(1)}
+.service-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:rgba(201,169,110,.1);line-height:1;margin-bottom:1rem}
+.service-card h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--white);margin-bottom:.8rem}
+.service-card p{font-size:.8rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.8}
+
+/* GALLERY MASONRY - MODIFICADO PARA IMAGENS COMPLETAS */
+.coach-gallery{padding:6rem 0}
+.gallery-header{text-align:center;margin-bottom:3rem;padding:0 4rem}
+.gallery-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;color:var(--white)}
+.gallery-header h2 em{font-style:italic;color:var(--gold)}
+.masonry-grid{columns:3;column-gap:6px;padding:0 2rem;max-width:1400px;margin:0 auto}
+.masonry-item{break-inside:avoid;margin-bottom:6px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#111;min-height:300px}
+.masonry-item img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.masonry-item:hover img{transform:scale(1.04)}
+.masonry-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent);opacity:0;transition:opacity .4s}
+.masonry-item:hover::after{opacity:1}
+
+/* ====== ART PANEL ====== */
+#art-panel{background:#0d0905;position:relative}
+.art-hero{height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.art-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center top;background-image:url('imagens/entradaart.png');filter:brightness(.3) saturate(1.2)}
+.art-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,9,5,1) 0%,rgba(13,9,5,.3) 50%,transparent 100%)}
+.art-hero-content{position:relative;z-index:2;padding:0 5rem 6rem;max-width:800px}
+.art-eyebrow{font-size:.6rem;font-weight:600;letter-spacing:.6em;text-transform:uppercase;color:var(--kente);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.art-eyebrow::after{content:'';flex:0 0 60px;height:1px;background:var(--kente)}
+.art-hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,9vw,8rem);line-height:.85;color:var(--white);margin-bottom:.3rem}
+.art-hero h1 .gold{color:var(--kente)}
+.art-hero h1 .outline{-webkit-text-stroke:1px rgba(255,255,255,.3);color:transparent}
+.art-hero-desc{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;font-weight:300;color:rgba(255,255,255,.65);margin-top:1.5rem;max-width:500px;line-height:1.7}
+
+/* QUOTE */
+.quote-band{background:var(--kente);padding:2.5rem 5rem;position:relative;overflow:hidden}
+.quote-band::before{content:'"';position:absolute;left:2rem;top:-1rem;font-family:'Cormorant Garamond',serif;font-size:10rem;color:rgba(0,0,0,.15);line-height:1}
+.quote-band blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,3vw,2rem);font-style:italic;color:#000;max-width:900px;margin:0 auto;text-align:center;line-height:1.5;position:relative;z-index:1}
+.quote-band cite{display:block;margin-top:1rem;font-family:'Montserrat',sans-serif;font-size:.7rem;font-style:normal;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(0,0,0,.6)}
+
+/* ART BIO - TEXTO ATUALIZADO */
+.art-bio{padding:8rem 5rem;display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;max-width:1400px;margin:0 auto;align-items:start;position:relative;z-index:1}
+.bio-visual{position:relative}
+.bio-main-img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.bio-accent-img{position:absolute;bottom:-2rem;right:-2rem;width:55%;aspect-ratio:3/4;object-fit:cover;border:4px solid #0d0905}
+.bio-kente-badge{position:absolute;top:-1rem;left:-1rem;width:80px;height:80px;background:var(--afro-red);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:.7rem;letter-spacing:.1em;color:var(--white);text-align:center;line-height:1.3}
+.bio-text{padding-top:1rem}
+.bio-text .label{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--kente);margin-bottom:1.5rem;font-weight:600;display:block}
+.bio-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.2;color:var(--white);margin-bottom:2rem}
+.bio-text h2 em{font-style:italic;color:var(--kente)}
+.bio-text p{font-size:.88rem;font-weight:300;line-height:2;color:rgba(255,255,255,.6);margin-bottom:1.5rem}
+
+/* ART GALLERY CINEMATIC - MODIFICADO PARA IMAGENS COMPLETAS */
+.art-gallery{padding:6rem 0;background:#080503;border-top:1px solid rgba(212,160,23,.1);position:relative;z-index:1}
+.cinematic-gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:4px;padding:0 2rem;max-width:1400px;margin:0 auto}
+.cg-item{position:relative;overflow:hidden;background:#0a0604;display:flex;align-items:center;justify-content:center}
+.cg-item:first-child{grid-row:span 2}
+.cg-item img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;min-height:250px;transition:transform .8s cubic-bezier(.25,.46,.45,.94),filter .5s}
+.cg-item:hover img{transform:scale(1.06);filter:brightness(1.1) saturate(1.2)}
+.cg-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 50%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.5rem}
+.cg-item:hover .cg-overlay{opacity:1}
+.cg-overlay span{font-family:'Cormorant Garamond',serif;font-size:.9rem;font-style:italic;color:var(--kente);letter-spacing:.1em}
+
+/* CONTACT */
+.contact-section{padding:7rem 4rem;background:#050505;border-top:1px solid rgba(201,169,110,.1);position:relative;z-index:1}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-info h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--white);margin-bottom:1rem}
+.contact-info h2 em{font-style:italic;color:var(--gold)}
+.contact-info p{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:2.5rem}
+.social-links{display:flex;flex-direction:column;gap:1rem}
+.social-link{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--white);padding:.8rem 1.2rem;border:1px solid rgba(255,255,255,.08);transition:border-color .3s,background .3s;position:relative;overflow:hidden}
+.social-link::before{content:'';position:absolute;inset:0;background:rgba(201,169,110,.06);transform:translateX(-100%);transition:transform .4s}
+.social-link:hover::before{transform:translateX(0)}
+.social-link:hover{border-color:rgba(201,169,110,.3)}
+.social-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border-radius:50%;flex-shrink:0}
+.social-icon svg{width:16px;height:16px;fill:var(--gold)}
+.social-link-info{flex:1}
+.social-link-label{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.4);display:block;margin-bottom:.2rem}
+.social-link-name{font-size:.85rem;font-weight:400;color:var(--white)}
+.social-arrow{color:var(--gold);font-size:.8rem}
+.contact-form-area h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--white);margin-bottom:2rem}
+.form-field{margin-bottom:1.2rem}
+.form-field input,.form-field textarea{width:100%;padding:1rem 1.2rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:300;outline:none;transition:border-color .3s;resize:none}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--gold)}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,.3);font-size:.8rem;letter-spacing:.1em}
+.submit-btn{width:100%;padding:1rem;background:var(--gold);color:#000;border:none;font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;cursor:none;transition:background .3s,transform .2s}
+.submit-btn:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{padding:2rem 4rem;background:#000;border-top:1px solid rgba(201,169,110,.1);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+footer p{font-size:.7rem;color:rgba(255,255,255,.3);letter-spacing:.1em}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.2em;color:var(--gold)}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:2.5rem;right:2.5rem;z-index:5000;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);cursor:none;text-decoration:none;transition:transform .3s,box-shadow .3s;animation:waFloat 3s ease-in-out infinite}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,.6)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+.wa-tooltip{position:absolute;right:70px;background:#000;color:var(--white);padding:.5rem 1rem;font-size:.7rem;white-space:nowrap;letter-spacing:.1em;border:1px solid rgba(37,211,102,.3);opacity:0;transform:translateX(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+.wa-float:hover .wa-tooltip{opacity:1;transform:translateX(0)}
+@keyframes waFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* IA ASSISTANT */
+.ai-assistant{position:fixed;bottom:2.5rem;left:2.5rem;z-index:5000}
+.ai-toggle{width:58px;height:58px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:none;box-shadow:0 4px 20px rgba(201,169,110,.4);transition:transform .3s,box-shadow .3s;border:2px solid rgba(201,169,110,.3);animation:aiPulse 3s ease-in-out infinite}
+.ai-toggle:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(201,169,110,.6)}
+.ai-toggle svg{width:28px;height:28px;fill:#000}
+@keyframes aiPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ai-chat-box{position:absolute;bottom:80px;left:0;width:350px;max-height:500px;background:rgba(10,10,10,.98);backdrop-filter:blur(20px);border:1px solid rgba(201,169,110,.3);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.8);display:none;flex-direction:column;overflow:hidden}
+.ai-chat-box.active{display:flex}
+.ai-header{padding:1.2rem;background:linear-gradient(135deg,rgba(201,169,110,.2),rgba(212,160,23,.15));border-bottom:1px solid rgba(201,169,110,.2);display:flex;align-items:center;gap:.8rem}
+.ai-avatar{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--kente));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.ai-info h4{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;color:var(--gold);margin-bottom:.2rem}
+.ai-info p{font-size:.65rem;color:rgba(255,255,255,.6)}
+.ai-messages{flex:1;padding:1.5rem;overflow-y:auto;max-height:320px}
+.ai-message{margin-bottom:1rem;animation:slideIn .3s}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ai-message.bot{text-align:left}
+.ai-message.user{text-align:right}
+.ai-bubble{display:inline-block;padding:.8rem 1.2rem;border-radius:12px;font-size:.8rem;line-height:1.6;max-width:85%}
+.ai-message.bot .ai-bubble{background:rgba(201,169,110,.15);border:1px solid rgba(201,169,110,.2);color:rgba(255,255,255,.9)}
+.ai-message.user .ai-bubble{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#000;font-weight:500}
+.ai-quick-actions{padding:1rem;border-top:1px solid rgba(201,169,110,.15);display:flex;flex-wrap:wrap;gap:.5rem}
+.ai-quick-btn{padding:.5rem 1rem;background:rgba(201,169,110,.1);border:1px solid rgba(201,169,110,.2);border-radius:20px;font-size:.7rem;color:var(--gold);cursor:none;transition:all .3s;white-space:nowrap}
+.ai-quick-btn:hover{background:rgba(201,169,110,.2);border-color:var(--gold)}
+.ai-input-area{padding:1rem;border-top:1px solid rgba(201,169,110,.2);display:flex;gap:.8rem}
+.ai-input{flex:1;padding:.7rem;background:rgba(20,20,20,.6);border:1px solid rgba(201,169,110,.2);border-radius:20px;color:var(--white);font-size:.75rem;font-family:'Montserrat',sans-serif}
+.ai-input:focus{outline:none;border-color:var(--gold)}
+.ai-send-btn{width:36px;height:36px;background:var(--gold);border:none;border-radius:50%;cursor:none;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.ai-send-btn:hover{transform:scale(1.1)}
+.ai-send-btn svg{width:16px;height:16px;fill:#000}
+
+/* TRANSITION */
+.panel-transition{position:fixed;inset:0;background:#000;z-index:8000;pointer-events:none;opacity:0;transition:opacity .4s}
+.panel-transition.active{opacity:1}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .coach-about,.art-bio,.contact-inner{grid-template-columns:1fr;gap:3rem;padding:4rem 1.5rem}
+  .masonry-grid{columns:2}
+  .services-grid{grid-template-columns:1fr}
+  .cinematic-gallery{grid-template-columns:1fr 1fr}
+  .cg-item:first-child{grid-row:span 1}
+  nav{padding:1rem 1.5rem}
+  .art-hero-content{padding:0 2rem 4rem}
+  .quote-band{padding:2rem}
+  .about-img-accent,.bio-accent-img{display:none}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+  .ai-chat-box{width:calc(100vw - 3rem);left:50%;transform:translateX(-50%);bottom:80px}
+  .ai-chat-box.active{transform:translateX(-50%)}
+  .cursor,.cursor-ring{display:none}
+  body{cursor:auto}
+  a,button,.nav-btn,.enter-btn,.hero-cta,.submit-btn,.ai-toggle,.wa-float,.ai-quick-btn,.ai-send-btn{cursor:pointer}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ENTRANCE -->
+<div id="entrance">
+  <div class="half half-left" id="enterCoach">
+    <div class="half-bg"></div>
+    <div class="half-content">
+      <span class="entrance-tag">Consultoria de Moda</span>
+      <h2 class="entrance-title">WBMM<br>Método</h2>
+      <p class="entrance-sub">Transforme seu negócio com estratégia, clareza e direcionamento</p>
+      <button class="enter-btn">Entrar →</button>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="half half-right" id="enterArt">
+    <div class="half-bg"></div>
+    <div class="half-content">
+      <span class="entrance-tag">Arte & Cultura</span>
+      <h2 class="entrance-title">Wel<br>Black</h2>
+      <p class="entrance-sub">Bailarino, passista e artista cênico — Africanidade em movimento</p>
+      <button class="enter-btn">Entrar →</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel-transition" id="panelTransition"></div>
+
+<!-- SITE -->
+<div id="site">
+<nav id="navbar">
+  <div class="nav-logo">WEL<span>TON</span></div>
+  <div class="nav-switch">
+    <button class="nav-btn active" id="btnCoach" onclick="switchPanel('coach')">Método WBMM</button>
+    <button class="nav-btn" id="btnArt" onclick="switchPanel('art')">Wel Black</button>
+  </div>
+</nav>
+
+<!-- ========== COACH PANEL ========== -->
+<div id="coach-panel" class="panel active">
+  <section class="coach-hero">
+    <div class="coach-hero-bg"></div>
+    <div class="coach-hero-overlay"></div>
+    <div class="coach-hero-content">
+      <div class="coach-eyebrow">Consultoria WBMM</div>
+      <h1>Transforme sua<br><em>loja em negócio</em></h1>
+      <p class="coach-hero-sub">Estratégia · Organização · Resultados</p>
+      <a href="#contato" class="hero-cta">Quero Crescer <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="scroll-ind"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <section class="coach-about">
+    <div class="about-text-block reveal">
+      <span class="section-label">Sobre a Consultoria</span>
+      <h2>Um plano de ação <strong>claro, prático</strong> e focado em resultados</h2>
+      <p>Através de um diagnóstico estratégico completo, identificamos oportunidades reais de melhoria e entregamos um plano de ação claro, prático e focado em resultados.</p>
+      <p>Atuamos desde a organização interna e otimização de processos até o aprimoramento do atendimento ao cliente, gestão de equipe e posicionamento da sua marca no mercado.</p>
+      <p>Nosso objetivo é fazer com que sua loja funcione com eficiência, encante clientes, fortaleça sua imagem profissional e aumente suas vendas de forma consistente.</p>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-img-badge">WBMM<br>MÉTODO</div>
+      <img class="about-img-main" src="imagens/wb2.png" alt="Consultoria WBMM">
+      <img class="about-img-accent" src="imagens/wb3.png" alt="Moda">
+    </div>
+  </section>
+
+  <section class="coach-services">
+    <div class="section-header reveal">
+      <span class="label">O Que Oferecemos</span>
+      <h2>Serviços de <em>Alto Impacto</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-num">01</div><h3>Diagnóstico Estratégico</h3><p>Análise completa do seu negócio para identificar gargalos e oportunidades de crescimento real.</p></div>
+      <div class="service-card reveal"><div class="service-num">02</div><h3>Organização e Processos</h3><p>Reestruturação interna, fluxos de trabalho e gestão de equipe para máxima eficiência.</p></div>
+      <div class="service-card reveal"><div class="service-num">03</div><h3>Posicionamento de Marca</h3><p>Construção da identidade profissional e posicionamento estratégico no mercado de moda.</p></div>
+      <div class="service-card reveal"><div class="service-num">04</div><h3>Atendimento ao Cliente</h3><p>Técnicas e scripts para encantar, fidelizar e aumentar o ticket médio dos seus clientes.</p></div>
+      <div class="service-card reveal"><div class="service-num">05</div><h3>Script para Lives de Vendas</h3><p>Script exclusivo para atrair, engajar e converter mais clientes no digital com eficácia.</p></div>
+      <div class="service-card reveal"><div class="service-num">06</div><h3>Plano de Ação</h3><p>Entregamos um plano detalhado, prático e personalizado para você crescer com clareza.</p></div>
+    </div>
+  </section>
+
+  <section class="coach-gallery">
+    <div class="gallery-header reveal">
+      <span class="section-label">Galeria</span>
+      <h2>Estilo & <em>Identidade</em></h2>
+    </div>
+    <div class="masonry-grid">
+      <div class="masonry-item reveal"><img src="imagens/wb2.png" alt="Fashion 1"></div>
+      <div class="masonry-item reveal"><img src="imagens/wb3.png" alt="Fashion 2"></div>
+      <div class="masonry-item reveal"><img src="imagens/wb4.png" alt="Fashion 3"></div>
+      <div class="masonry-item reveal"><img src="imagens/wb5.png" alt="Fashion 4"></div>
+      <div class="masonry-item reveal"><img src="imagens/wb6.png" alt="Fashion 5"></div>
+      <div class="masonry-item reveal"><img src="imagens/wb7.png" alt="Fashion 6"></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contato">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <h2>Vamos <em>Conversar</em></h2>
+        <p>Entre em contato e dê o primeiro passo para transformar sua loja. Pare de depender de tentativas e comece a crescer com estratégia.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/welton.produtor" target="_blank" class="social-link"><div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><div class="social-link-info"><span class="social-link-label">Instagram</span><span class="social-link-name">@welton.produtor</span></div><span class="social-arrow">→</span></a>
+          <a href="https://www.instagram.com/metodowbmm" target="_blank" class="social-link"><div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><div class="social-link-info"><span class="social-link-label">Instagram</span><span class="social-link-name">@metodowbmm</span></div><span class="social-arrow">→</span></a>
+          <a href="https://www.facebook.com/welton.produtor" target="_blank" class="social-link"><div class="social-icon"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div><div class="social-link-info"><span class="social-link-label">Facebook</span><span class="social-link-name">welton.produtor</span></div><span class="social-arrow">→</span></a>
+        </div>
+      </div>
+      <div class="contact-form-area reveal">
+        <h3>Solicitar Consultoria</h3>
+        <div class="form-field"><input type="text" placeholder="SEU NOME"></div>
+        <div class="form-field"><input type="email" placeholder="SEU E-MAIL"></div>
+        <div class="form-field"><input type="tel" placeholder="SEU WHATSAPP"></div>
+        <div class="form-field"><textarea rows="4" placeholder="CONTE SEUS OBJETIVOS..."></textarea></div>
+        <button class="submit-btn" onclick="window.open('https://wa.me/5511947183279','_blank')">Enviar Mensagem</button>
+      </div>
+    </div>
+  </section>
+  <footer><p>© 2026 Welton Ferreira — Método WBMM & Wel Black Africanidade</p><div class="footer-logo">WBMM</div></footer>
+</div>
+
+<!-- ========== ART PANEL ========== -->
+<div id="art-panel" class="panel">
+  <section class="art-hero">
+    <div class="art-hero-bg"></div>
+    <div class="art-hero-overlay"></div>
+    <div class="art-hero-content">
+      <div class="art-eyebrow">Wel Black Africanidade</div>
+      <h1><span class="gold">Wel</span> <span class="outline">Black</span></h1>
+      <p class="art-hero-desc">Bailarino profissional, passista e performer — Africanidade, samba e arte cênica em movimento.</p>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <blockquote>"A dança não é apenas movimento — é história, é ancestralidade, é resistência."</blockquote>
+    <cite>— Welton Ferreira</cite>
+  </section>
+
+  <section class="art-bio">
+    <div class="bio-visual reveal">
+      <div class="bio-kente-badge">WEL<br>BLACK</div>
+      <img class="bio-main-img" src="imagens/art1.png" alt="Wel Black">
+      <img class="bio-accent-img" src="imagens/art2.png" alt="Africanidade">
+    </div>
+    <div class="bio-text reveal">
+      <span class="label">O Artista</span>
+      <h2>Arte, Cultura e <em>Identidade</em></h2>
+      <p>O artista Wel Black se destaca por unir, com autenticidade e visão estratégica, dois pilares essenciais do universo fashion: a formação de presença e a construção de imagem.</p>
+      <p>Como instrutor de passarela, desenvolve muito mais do que técnicas de caminhada — lapida postura, atitude e identidade, transformando cada modelo em uma presença marcante e segura. Seu trabalho vai além do treino: é sobre desbloquear potencial, elevar autoestima e preparar profissionais para se destacarem em qualquer cenário.</p>
+      <p>Ao mesmo tempo, como produtor de moda, Wel Black assume o controle criativo de cada projeto, construindo conceitos visuais fortes, alinhando estilo, tendência e personalidade. Ele conecta peças, estética e narrativa para criar imagens que não apenas chamam atenção, mas comunicam e vendem.</p>
+      <p>Essa combinação faz de Wel Black um nome versátil e completo, capaz de transformar tanto a performance quanto a imagem — entregando resultados que vão do impacto na passarela à força de uma produção visual bem construída.</p>
+    </div>
+  </section>
+
+  <section class="art-gallery">
+    <div class="gallery-header reveal">
+      <span class="section-label">Galeria</span>
+      <h2>Expressões de <em>Africanidade</em></h2>
+    </div>
+    <div class="cinematic-gallery">
+      <div class="cg-item reveal"><img src="imagens/art1.png" alt="Performance 1"><div class="cg-overlay"><span>Dança Afro</span></div></div>
+      <div class="cg-item reveal"><img src="imagens/art2.png" alt="Performance 2"><div class="cg-overlay"><span>Cultura</span></div></div>
+      <div class="cg-item reveal"><img src="imagens/art3.png" alt="Performance 3"><div class="cg-overlay"><span>Expressão</span></div></div>
+      <div class="cg-item reveal"><img src="imagens/art4.png" alt="Performance 4"><div class="cg-overlay"><span>Movimento</span></div></div>
+      <div class="cg-item reveal"><img src="imagens/art5.png" alt="Performance 5"><div class="cg-overlay"><span>Arte</span></div></div>
+      <div class="cg-item reveal"><img src="imagens/art6.png" alt="Performance 6"><div class="cg-overlay"><span>Identidade</span></div></div>
+      <div class="cg-item reveal"><img src="imagens/art7.png" alt="Performance 7"><div class="cg-overlay"><span>Ancestral</span></div></div>
+      <div class="cg-item reveal"><img src="imagens/art8.png" alt="Performance 8"><div class="cg-overlay"><span>Raízes</span></div></div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <h2>Conecte-se <em>Comigo</em></h2>
+        <p>Para apresentações, espetáculos, parcerias artísticas ou qualquer questão — entre em contato e venha fazer parte desta jornada cultural.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/welton.produtor" target="_blank" class="social-link"><div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><div class="social-link-info"><span class="social-link-label">Instagram</span><span class="social-link-name">@welton.produtor</span></div><span class="social-arrow">→</span></a>
+          <a href="https://www.instagram.com/metodowbmm" target="_blank" class="social-link"><div class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div><div class="social-link-info"><span class="social-link-label">Instagram</span><span class="social-link-name">@metodowbmm</span></div><span class="social-arrow">→</span></a>
+          <a href="https://www.facebook.com/welton.produtor" target="_blank" class="social-link"><div class="social-icon"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div><div class="social-link-info"><span class="social-link-label">Facebook</span><span class="social-link-name">welton.produtor</span></div><span class="social-arrow">→</span></a>
+        </div>
+      </div>
+      <div class="contact-form-area reveal">
+        <h3>Solicitar Apresentação</h3>
+        <div class="form-field"><input type="text" placeholder="SEU NOME"></div>
+        <div class="form-field"><input type="email" placeholder="SEU E-MAIL"></div>
+        <div class="form-field"><input type="tel" placeholder="SEU WHATSAPP"></div>
+        <div class="form-field"><textarea rows="4" placeholder="TIPO DE EVENTO / APRESENTAÇÃO..."></textarea></div>
+        <button class="submit-btn" style="background:var(--kente)" onclick="window.open('https://wa.me/5511947183279','_blank')">Enviar Mensagem</button>
+      </div>
+    </div>
+  </section>
+  <footer><p>© 2026 Wel Black Africanidade — Arte, Cultura e Identidade Negra</p><div class="footer-logo" style="color:var(--kente)">WEL BLACK</div></footer>
+</div>
+</div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5511947183279" target="_blank" class="wa-float">
+  <div class="wa-tooltip">Falar no WhatsApp</div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- IA ASSISTANT -->
+<div class="ai-assistant">
+  <div class="ai-toggle" onclick="toggleAI()">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+  </div>
+  <div class="ai-chat-box" id="aiChatBox">
+    <div class="ai-header">
+      <div class="ai-avatar">🤖</div>
+      <div class="ai-info">
+        <h4>Assistente WF</h4>
+        <p>Como posso ajudar?</p>
+      </div>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-message bot">
+        <div class="ai-bubble">Olá! 👋 Sou o assistente virtual do Welton. Posso te ajudar com informações sobre o Método WBMM, apresentações do Wel Black, ou te direcionar para as redes sociais e WhatsApp!</div>
+      </div>
+    </div>
+    <div class="ai-quick-actions">
+      <button class="ai-quick-btn" onclick="aiQuickAction('wbmm')">Método WBMM</button>
+      <button class="ai-quick-btn" onclick="aiQuickAction('welblack')">Wel Black</button>
+      <button class="ai-quick-btn" onclick="aiQuickAction('instagram')">Instagram</button>
+      <button class="ai-quick-btn" onclick="aiQuickAction('whatsapp')">WhatsApp</button>
+    </div>
+    <div class="ai-input-area">
+      <input type="text" class="ai-input" id="aiInput" placeholder="Digite sua pergunta..." onkeypress="if(event.key==='Enter')sendAIMessage()">
+      <button class="ai-send-btn" onclick="sendAIMessage()">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},80)});
+document.querySelectorAll('a,button,.masonry-item,.cg-item,.service-card').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='60px';ring.style.height='60px'});el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px'})});
+
+let currentPanel='coach';
+document.getElementById('enterCoach').addEventListener('click',()=>enterSite('coach'));
+document.getElementById('enterArt').addEventListener('click',()=>enterSite('art'));
+
+function enterSite(which){
+  currentPanel=which;
+  const entrance=document.getElementById('entrance'),site=document.getElementById('site');
+  entrance.classList.add('exit');
+  setTimeout(()=>{entrance.style.display='none';site.classList.add('visible');showPanel(which,false)},700);
+}
+
+function switchPanel(which){
+  if(which===currentPanel)return;
+  const t=document.getElementById('panelTransition');
+  t.classList.add('active');
+  setTimeout(()=>{showPanel(which,true);t.classList.remove('active')},400);
+}
+
+function showPanel(which,scroll){
+  currentPanel=which;
+  document.getElementById('coach-panel').classList.toggle('active',which==='coach');
+  document.getElementById('art-panel').classList.toggle('active',which==='art');
+  document.getElementById('btnCoach').classList.toggle('active',which==='coach');
+  const btnArt=document.getElementById('btnArt');
+  btnArt.classList.toggle('active',which==='art');
+  if(which==='art'){btnArt.style.background='var(--kente)';btnArt.style.color='#000'}
+  else{btnArt.style.background='';btnArt.style.color=''}
+  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  initReveal();
+}
+
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.panel.active .reveal').forEach(el=>{el.classList.remove('visible');obs.observe(el)});
+}
+initReveal();
+
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+
+const hL=document.getElementById('enterCoach'),hR=document.getElementById('enterArt');
+hL.addEventListener('mouseenter',()=>{hL.style.flex='1.4';hR.style.flex='0.6'});
+hL.addEventListener('mouseleave',()=>{hL.style.flex='1';hR.style.flex='1'});
+hR.addEventListener('mouseenter',()=>{hR.style.flex='1.4';hL.style.flex='0.6'});
+hR.addEventListener('mouseleave',()=>{hR.style.flex='1';hL.style.flex='1'});
+
+// IA ASSISTANT
+function toggleAI(){
+  document.getElementById('aiChatBox').classList.toggle('active');
+}
+
+function addAIMessage(text,isBot=true){
+  const msg=document.createElement('div');
+  msg.className=`ai-message ${isBot?'bot':'user'}`;
+  msg.innerHTML=`<div class="ai-bubble">${text}</div>`;
+  document.getElementById('aiMessages').appendChild(msg);
+  document.getElementById('aiMessages').scrollTop=document.getElementById('aiMessages').scrollHeight;
+}
+
+function sendAIMessage(){
+  const input=document.getElementById('aiInput');
+  const text=input.value.trim();
+  if(!text)return;
+  addAIMessage(text,false);
+  input.value='';
+  setTimeout(()=>processAIQuery(text),500);
+}
+
+function aiQuickAction(action){
+  const responses={
+    wbmm:'O Método WBMM é uma consultoria de moda focada em transformar sua loja em um negócio estratégico e lucrativo. Quer saber mais detalhes ou falar com o Welton?',
+    welblack:'Wel Black é um artista que se destaca unindo formação de presença e construção de imagem no universo fashion. Como instrutor de passarela e produtor de moda, ele transforma performance e imagem. Posso te ajudar a contratar para um evento!',
+    instagram:'Siga o Welton no Instagram! WBMM: @metodowbmm | Wel Black: @welton.produtor 📸',
+    whatsapp:'Fale diretamente com o Welton pelo WhatsApp: (11) 94718-3279 💬'
+  };
+  addAIMessage(responses[action]);
+}
+
+function processAIQuery(query){
+  const q=query.toLowerCase();
+  let response='';
+  
+  if(q.includes('wbmm')||q.includes('método')||q.includes('consultoria')||q.includes('loja')||q.includes('negócio')){
+    response='O Método WBMM oferece consultoria completa para transformar sua loja! Quer falar no WhatsApp? <a href="https://wa.me/5511947183279?text=Olá!%20Quero%20saber%20sobre%20o%20WBMM" target="_blank" style="color:var(--gold)">Clique aqui</a>';
+  }else if(q.includes('wel black')||q.includes('arte')||q.includes('passarela')||q.includes('modelo')||q.includes('produtor')||q.includes('fashion')){
+    response='Wel Black une formação de presença e construção de imagem no mundo fashion! Para saber mais, <a href="https://wa.me/5511947183279?text=Quero%20saber%20sobre%20Wel%20Black" target="_blank" style="color:var(--kente)">fale no WhatsApp</a>';
+  }else if(q.includes('instagram')||q.includes('insta')||q.includes('redes')){
+    response='Instagram: <a href="https://instagram.com/metodowbmm" target="_blank" style="color:var(--gold)">@metodowbmm</a> e <a href="https://instagram.com/welton.produtor" target="_blank" style="color:var(--kente)">@welton.produtor</a>';
+  }else if(q.includes('whatsapp')||q.includes('contato')||q.includes('telefone')){
+    response='WhatsApp: <a href="https://wa.me/5511947183279" target="_blank" style="color:var(--gold)">(11) 94718-3279</a> 📱';
+  }else if(q.includes('preço')||q.includes('valor')||q.includes('quanto')){
+    response='Para orçamentos personalizados, entre em contato pelo <a href="https://wa.me/5511947183279" target="_blank" style="color:var(--gold)">WhatsApp</a>!';
+  }else{
+    response='Posso te ajudar com informações sobre o Método WBMM, Wel Black, ou te direcionar para as redes sociais e WhatsApp! O que você precisa?';
+  }
+  
+  addAIMessage(response);
+}
+</script>
+</body>
+</html>
